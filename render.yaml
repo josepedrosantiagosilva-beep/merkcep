@@ -2,27 +2,24 @@ services:
   - type: web
     name: merkcep
     runtime: node
-    plan: starter
+    plan: free
     region: ohio
     buildCommand: npm ci && npm run build
     startCommand: npm run db:migrate && npm run db:seed-admin && npm run start
     healthCheckPath: /
     autoDeploy: true
-    disk:
-      name: merkcep-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: NODE_VERSION
         value: 22.16.0
       - key: NODE_ENV
         value: production
+      # Render Free não oferece disco persistente: /tmp é apenas temporário.
       - key: DATABASE_PATH
-        value: /var/data/merkcep.db
+        value: /tmp/merkcep/merkcep.db
       - key: UPLOAD_DIR
-        value: /var/data/uploads
+        value: /tmp/merkcep/uploads
       - key: BACKUP_DIR
-        value: /var/data/backups
+        value: /tmp/merkcep/backups
       - key: SESSION_TTL_DAYS
         value: "14"
       - key: PAYMENT_PROVIDER

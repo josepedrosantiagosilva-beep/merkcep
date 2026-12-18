@@ -85,3 +85,12 @@ Fluxo para testar:
 5. Como admin: `/admin` (indicadores), `/admin/operacao`, `/admin/moderacao` (denúncias e avaliações), `/admin/auditoria`, `/admin/configuracoes` (comissão e prazo de pagamento).
 
 Documentação: `docs/arquitetura.md` (decisões, regras e limitações), `docs/api.md`, `docs/modelo-er.md`, `docs/dicionario-de-dados.md`, `docs/operacao.md` (instalação, produção, backup e restauração).
+
+## Deploy rápido no Render Free (armazenamento temporário)
+
+1. Envie este projeto para um repositório GitHub.
+2. No Render, escolha **New → Blueprint** e conecte o repositório.
+3. O Render detectará `render.yaml`. Selecione o serviço `merkcep` e informe `ADMIN_EMAIL`, `ADMIN_PASSWORD` (mínimo de 10 caracteres) e `APP_URL` (URL pública HTTPS do serviço).
+4. Confirme a criação usando o plano **Free** e aguarde o build/deploy.
+
+**Limitação importante do Render Free:** esta configuração usa SQLite e arquivos em `/tmp` porque o plano Free não fornece disco persistente. Banco, imagens, sessões e demais arquivos locais podem desaparecer quando a instância reiniciar, dormir ou for substituída. Pagamentos ficam em `sandbox`; não recebe dinheiro real. Use esta configuração para demonstração/testes, não como produção com dados reais. Para produção, configure banco e armazenamento externos persistentes.
